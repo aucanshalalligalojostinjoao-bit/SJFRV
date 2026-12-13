@@ -1,0 +1,534 @@
+
+/* =================================
+   1. COLORES Y CONFIGURACIÓN GENERAL
+================================= */
+
+:root {
+    --pink: #ff4fa3;
+    --hot: #ff168e;
+    --blue: #69baff;
+    --cream: #ffe8f4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    background: #08030d;
+}
+
+/* =================================
+   2. UNIVERSO Y FONDO
+================================= */
+
+#universe {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.bokeh {
+    position: fixed;
+    inset: -10%;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 15% 20%, #ff174d55 0 2px, transparent 70px),
+        radial-gradient(circle at 82% 18%, #f7258550 0 3px, transparent 90px),
+        radial-gradient(circle at 70% 80%, #ff315b40 0 3px, transparent 110px),
+        radial-gradient(circle at 20% 85%, #a21caf45 0 3px, transparent 100px);
+
+    filter: blur(18px);
+    animation: drift 9s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+    to {
+        transform: translate(2%, -2%) scale(1.08);
+    }
+}
+
+/* =================================
+   3. TÍTULO SUPERIOR
+================================= */
+
+.top-title {
+    position: fixed;
+    top: 22px;
+    left: 0;
+    width: 100%;
+
+    text-align: center;
+    font-size: clamp(20px, 4vw, 30px);
+    font-style: italic;
+    letter-spacing: 1px;
+
+    color: #ffd9ed;
+    text-shadow: 0 0 14px #ff3e9e;
+
+    opacity: 0;
+    transition: opacity 1.2s;
+    z-index: 2;
+}
+
+/* =================================
+   4. PANTALLA DE INTRODUCCIÓN
+================================= */
+
+.scene {
+    position: fixed;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    z-index: 3;
+    transition: opacity .9s, transform .9s;
+}
+
+.intro-card {
+    width: min(88vw, 360px);
+    height: min(72vh, 480px);
+
+    border: 1px solid #ff77b955;
+    border-radius: 28px;
+
+    background: linear-gradient(
+        145deg,
+        #160817ee,
+        #090513f2
+    );
+
+    box-shadow:
+        0 0 55px #ff168e22,
+        inset 0 0 35px #ff168e0b;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.intro-label {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #e7a8c9;
+}
+
+/* =================================
+   5. CORAZÓN INICIAL
+================================= */
+
+.tap-heart {
+    border: 0;
+    background: none;
+
+    color: #ff4f9e;
+    font-size: 76px;
+
+    cursor: pointer;
+
+    filter: drop-shadow(0 0 18px #ff168e);
+    animation: heartbeat 1.4s infinite;
+}
+
+.tap-heart:hover {
+    transform: scale(1.12);
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.1);
+    }
+}
+
+.hint {
+    font-size: 14px;
+    color: #e8b7d3;
+    font-style: italic;
+    letter-spacing: .5px;
+}
+
+.scene.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(.96);
+}
+
+/* =================================
+   6. CONTENIDO PRINCIPAL
+================================= */
+
+.content {
+    position: fixed;
+    inset: 0;
+
+    z-index: 2;
+    pointer-events: none;
+
+    opacity: 0;
+    transition: opacity 1.3s;
+}
+
+.content.show {
+    opacity: 1;
+}
+
+.caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 16%;
+
+    text-align: center;
+    font-size: clamp(16px, 3vw, 23px);
+    font-style: italic;
+
+    color: #ffd6e9;
+    text-shadow: 0 0 12px #ff168e;
+}
+
+.heart-symbol {
+    color: #ff5b9f;
+}
+
+/* =================================
+   7. TEXTOS FLOTANTES
+================================= */
+
+.float-word {
+    position: absolute;
+
+    font: italic 14px Georgia, serif;
+
+    color: #ffd2e7;
+    text-shadow: 0 0 12px #ff168e;
+
+    animation: wordFloat 5s ease-in-out infinite;
+}
+
+.word-one {
+    left: 15%;
+    top: 36%;
+}
+
+.word-two {
+    right: 14%;
+    top: 43%;
+    animation-delay: 1.4s;
+}
+
+.word-three {
+    left: 22%;
+    bottom: 24%;
+    animation-delay: 2s;
+}
+
+@keyframes wordFloat {
+    50% {
+        transform: translateY(-13px);
+        opacity: .65;
+    }
+}
+
+/* =================================
+   8. ELEMENTOS DECORATIVOS
+================================= */
+
+.pet {
+    position: absolute;
+
+    font-family: system-ui, sans-serif;
+    font-size: clamp(27px, 5vw, 45px);
+
+    filter: drop-shadow(0 0 12px #ff7cba);
+
+    animation: bob 3s ease-in-out infinite;
+}
+
+.pet.one {
+    left: 8%;
+    top: 48%;
+}
+
+.pet.two {
+    right: 8%;
+    top: 58%;
+    animation-delay: 1s;
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+}
+
+/* =================================
+   9. BOTONES INFERIORES
+================================= */
+
+.actions {
+    position: fixed;
+    z-index: 5;
+
+    bottom: 24px;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 1s;
+}
+
+.actions.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.action {
+    border: 1px solid #ff6bb4aa;
+    border-radius: 999px;
+
+    padding: 11px 18px;
+
+    background: #210b20cc;
+    color: #ffe5f2;
+
+    font-size: 14px;
+    cursor: pointer;
+
+    box-shadow: 0 0 20px #ff168e22;
+    backdrop-filter: blur(8px);
+}
+
+.action:hover {
+    background: #54113f;
+    transform: translateY(-2px);
+}
+
+/* =================================
+   10. VENTANA DE LA CARTA
+================================= */
+
+.modal-wrap {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10;
+
+    background: #030108b9;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity .35s;
+}
+
+.modal-wrap.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.letter {
+    width: min(92vw, 440px);
+
+    border: 1px solid #ff4fa377;
+    border-radius: 18px;
+
+    padding: 25px 24px 22px;
+
+    background: linear-gradient(
+        145deg,
+        #210b20,
+        #100817
+    );
+
+    box-shadow: 0 0 45px #ff168e30;
+
+    position: relative;
+}
+
+.letter h2 {
+    font-size: 23px;
+    font-style: italic;
+
+    color: #ff9bc9;
+
+    margin: 0 0 15px;
+}
+
+.letter p {
+    font-family: system-ui, sans-serif;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    color: #f6dce9;
+}
+
+/* Botón para cerrar */
+
+.close {
+    position: absolute;
+    right: 13px;
+    top: 10px;
+
+    border: 0;
+    background: none;
+
+    color: #f9b9d8;
+    font-size: 21px;
+
+    cursor: pointer;
+}
+
+.signature {
+    text-align: right;
+
+    color: #ffb3d6;
+    font-style: italic;
+    font-size: 13px;
+
+    margin-top: 18px;
+}
+
+/* =================================
+   11. DESTELLOS
+================================= */
+
+.sparkle {
+    position: fixed;
+    z-index: 4;
+
+    pointer-events: none;
+
+    animation: pop 1s ease-out forwards;
+}
+
+@keyframes pop {
+    to {
+        transform: translateY(-70px) scale(.2);
+        opacity: 0;
+    }
+}
+
+/* =================================
+   12. ADAPTACIÓN PARA CELULARES
+================================= */
+
+@media (max-width: 600px) {
+
+    .caption {
+        top: 19%;
+    }
+
+    .pet.one {
+        left: 3%;
+        top: 63%;
+    }
+
+    .pet.two {
+        right: 3%;
+        top: 68%;
+    }
+
+    .actions {
+        bottom: 16px;
+        flex-wrap: wrap;
+        padding: 0 12px;
+    }
+
+    .action {
+        padding: 10px 14px;
+    }
+}
+
+/* =================================
+   13. VENTANA DEL VERSÍCULO
+   ÚNICA SECCIÓN NUEVA
+================================= */
+
+.verse-letter {
+    text-align: center;
+    border-color: #ff80bf99;
+
+    background: linear-gradient(
+        145deg,
+        #210b20,
+        #100817
+    );
+}
+
+.verse-decoration {
+    color: #ffc0df;
+    font-size: 27px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 15px #ff4fa3;
+}
+
+.verse-label {
+    color: #e7a8c9;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.verse-letter h2 {
+    color: #ff9bc9;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.verse-text {
+    color: #f6dce9;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.verse-reference {
+    margin-top: 20px;
+    color: #ff9bc9;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.verse-footer {
+    margin-top: 18px;
+    color: #f6bfdc;
+    font-size: 12px;
+    font-style: italic;
+}

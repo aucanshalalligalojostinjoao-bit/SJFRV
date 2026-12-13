@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para mi Pinshesha 💗</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Universo animado -->
+    <canvas id="universe"></canvas>
+
+    <!-- Luces del fondo -->
+    <div class="bokeh"></div>
+
+    <!-- Título superior -->
+    <div class="top-title" id="topTitle">
+        Te amo, Pinshesha 💗
+    </div>
+
+    <!-- Pantalla de introducción -->
+    <section class="scene" id="intro">
+
+        <div class="intro-card">
+
+            <div class="intro-label">
+                UN UNIVERSO PARA TI
+            </div>
+
+            <button class="tap-heart" id="start"
+                    aria-label="Abrir sorpresa">
+                💗
+            </button>
+
+            <div class="hint">
+                Toca el corazón
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contenido principal -->
+    <div class="content" id="content">
+
+        <div class="caption">
+            Te Amo <span class="heart-symbol">♥</span>
+        </div>
+
+        <div class="float-word word-one">
+            Eres mi paz
+        </div>
+
+        <div class="float-word word-two">
+            Mi lugar favorito
+        </div>
+
+        <div class="float-word word-three">
+            Siempre tú 💗
+        </div>
+
+        <div class="pet one">🐑</div>
+        <div class="pet two">💙</div>
+
+    </div>
+
+    <!-- Botones inferiores -->
+    <div class="actions" id="actions">
+
+        <button class="action" id="letterBtn">
+            💌 Leer mi carta
+        </button>
+
+        <button class="action" id="verseBtn">
+            📖 Nuestra promesa
+        </button>
+
+    </div>
+
+    <!-- Ventana de la carta -->
+    <div class="modal-wrap" id="modal">
+
+        <article class="letter">
+
+            <button class="close" id="close"
+                    aria-label="Cerrar">
+                ×
+            </button>
+
+            <h2>Mi Pinshesha,</h2>
+
+            <p>
+                Quería regalarte un pequeño universo,
+                porque a veces las palabras no alcanzan
+                para expresar lo especial que eres para mí.
+            </p>
+
+            <p>
+                Entre tantas estrellas, mi favorita
+                siempre serás tú. Gracias por cada sonrisa,
+                cada momento y por hacer que hasta los días
+                sencillos tengan algo bonito.
+            </p>
+
+            <p>
+                Ojalá nunca olvides lo mucho que vales
+                y lo feliz que me hace compartir momentos contigo.
+            </p>
+
+            <div class="signature">
+                Con muchísimo cariño, para ti. 💗
+            </div>
+
+        </article>
+
+    </div>
+
+    <!-- Ventana del versículo -->
+    <div class="modal-wrap" id="verseModal">
+
+        <article class="letter verse-letter">
+
+            <button class="close" id="closeVerse"
+                    aria-label="Cerrar">
+                ×
+            </button>
+
+            <div class="verse-decoration">
+                ✦
+            </div>
+
+            <div class="verse-label">
+                UNA PROMESA ESPECIAL
+            </div>
+
+            <h2>Rut 1:16-17</h2>
+
+            <div class="verse-text">
+                «No me ruegues que te deje y me aparte de ti,
+                porque a dondequiera que tú vayas, iré yo,
+                y dondequiera que vivas, viviré.
+
+                Tu pueblo será mi pueblo, y tu Dios mi Dios.
+
+                Donde tú murieres, moriré yo, y allí seré sepultada.
+                Así me haga Jehová, y aun me añada,
+                que solo la muerte hará separación entre nosotras».
+            </div>
+
+            <div class="verse-reference">
+                RUT 1:16-17
+            </div>
+
+            <div class="verse-footer">
+                Que Dios guíe siempre nuestro camino. 💗
+            </div>
+
+        </article>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
